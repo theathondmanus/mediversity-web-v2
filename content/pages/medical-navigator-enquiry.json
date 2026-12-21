@@ -1,0 +1,95 @@
+{
+  "_meta": {
+    "description": "Medical Navigator — enquiry CTA module (Microsoft Forms) + hero enquiry group",
+    "note": "EN copy follows the 2026-12-21 prototype (overview.html snapshot). ZH copy is a mirrored translation."
+  },
+  "formUrl": "https://forms.cloud.microsoft/r/BSj9dXA1m5",
+  "hero": {
+    "ctaInbound": {
+      "zh-CN": "来华就医咨询",
+      "en": "Enquire about care in China"
+    },
+    "ctaOutbound": {
+      "zh-CN": "海外落地咨询",
+      "en": "Enquire about care overseas"
+    },
+    "meta": {
+      "zh-CN": "仅限非紧急的来华咨询。Microsoft Forms 将在新标签页打开。",
+      "en": "Non-urgent China enquiries only. Microsoft Forms opens in a new tab."
+    },
+    "privacyLabel": {
+      "zh-CN": "医疗导航服务隐私声明",
+      "en": "Medical Navigator privacy notice"
+    },
+    "ariaInbound": {
+      "zh-CN": "填写来华就医咨询表（Microsoft Forms，在新标签页打开）",
+      "en": "Enquire about care in China (Microsoft Forms, opens in a new tab)"
+    }
+  },
+  "contact": {
+    "label": {
+      "zh-CN": "医疗导航",
+      "en": "MEDICAL NAVIGATOR"
+    },
+    "title": {
+      "zh-CN": "计划来华就医？",
+      "en": "Planning care in China?"
+    },
+    "desc": {
+      "zh-CN": "告诉我们您的需求和联系方式，Mediversity 顾问将与您联系，沟通可行方案及参考费用。",
+      "en": "Tell us what you need and how to reach you. A Mediversity adviser will contact you to discuss your options and estimated costs."
+    },
+    "ctaLabel": {
+      "zh-CN": "填写来华咨询表",
+      "en": "Start your enquiry"
+    },
+    "ariaCta": {
+      "zh-CN": "填写来华咨询表（Microsoft Forms，在新标签页打开）",
+      "en": "Start your enquiry (Microsoft Forms, opens in a new tab)"
+    },
+    "privacyLabel": {
+      "zh-CN": "医疗导航服务隐私声明",
+      "en": "Medical Navigator privacy notice"
+    },
+    "small": {
+      "zh-CN": "Microsoft Forms 将在新标签页打开。提交问卷不代表预约成功。",
+      "en": "Microsoft Forms opens in a new tab. Submitting the form does not book an appointment."
+    },
+    "asideTitle": {
+      "zh-CN": "填写前请留意",
+      "en": "Before you fill in the form"
+    },
+    "asideItems": {
+      "zh-CN": [
+        "一般咨询可以跳过健康相关问题。",
+        "请勿填写证件号码、病历或支付信息。",
+        "为未成年人咨询时，请仅填写您本人的联系方式，并只咨询一般信息。"
+      ],
+      "en": [
+        "For a general enquiry, you can skip questions about your health.",
+        "Leave out ID numbers, medical reports and payment details.",
+        "For a child, give only your own contact details and request general information."
+      ]
+    },
+    "otherTitle": {
+      "zh-CN": "其他咨询",
+      "en": "Other enquiries"
+    },
+    "otherOverseas": {
+      "zh-CN": "海外就医咨询",
+      "en": "Care overseas"
+    },
+    "otherPartners": {
+      "zh-CN": "机构合作",
+      "en": "Institutional partnerships"
+    },
+    "phoneLabel": {
+      "zh-CN": "英国 +44 (0)7345 169 054",
+      "en": "UK +44 (0)7345 169 054"
+    },
+    "alert": {
+      "zh-CN": "仅限非紧急咨询。如遇紧急情况，请联系当地急救服务。",
+      "en": "For non-urgent enquiries only. In an emergency, contact your local emergency services."
+    }
+  }
+}
