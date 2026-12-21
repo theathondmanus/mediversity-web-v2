@@ -1,27 +1,18 @@
 "use client";
 
-import { Link } from "@/i18n/navigation";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
 import { useEffect, useState } from "react";
-import {
-  ArrowRight,
-  Shield,
-  HeartPulse,
-  Zap,
-  Leaf,
-  Phone,
-  Mail,
-  MessageCircle,
-  Compass,
-  Plane,
-} from "lucide-react";
+import { ArrowUpRight, Shield, HeartPulse, Zap, Leaf, ShieldCheck } from "lucide-react";
 import Image from "next/image";
+import { Link } from "@/i18n/navigation";
 import { HeroSection } from "@/components/ui/hero-section";
 import { FadeIn } from "@/components/ui/fade-in";
 import { Card, CardContent } from "@/components/ui/card";
 import DualDirectionCards from "@/components/medical-navigator/DualDirectionCards";
 import CaseShowcase, { type CaseStudy } from "@/components/medical-navigator/CaseShowcase";
+import EnquiryCta from "@/components/medical-navigator/EnquiryCta";
 import content from "../../../../content/pages/medical-navigator.json";
+import enquiry from "../../../../content/pages/medical-navigator-enquiry.json";
 
 /* ── Map JSON case items to CaseStudy shape ── */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -68,7 +59,6 @@ const TOC_ITEMS = [
 
 export default function MedicalNavigatorPage() {
   const locale = useLocale() as Locale;
-  const tCommon = useTranslations("mednav");
   const [activeSection, setActiveSection] = useState("directions");
 
   useEffect(() => {
@@ -110,21 +100,34 @@ export default function MedicalNavigatorPage() {
           <p className="text-white/70 text-lg md:text-xl mb-10 leading-relaxed max-w-2xl">
             {t2(content.hero.lede, locale)}
           </p>
-          <div className="flex flex-wrap gap-4">
+          <div className="flex flex-wrap items-center gap-4">
             <a
-              href="#contact"
+              href={enquiry.formUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t2(enquiry.hero.ariaInbound, locale)}
               className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#C4922A] text-white font-medium rounded-md hover:bg-[#A87822] transition-colors no-underline shadow-lg shadow-[#C4922A]/25"
             >
-              <Plane className="w-4 h-4" />
-              {t2(content.hero.ctaInbound, locale)}
+              {t2(enquiry.hero.ctaInbound, locale)}
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </a>
-            <a
-              href="#contact"
+            <Link
+              href="/contact"
               className="inline-flex items-center gap-2 px-7 py-3.5 border-2 border-white/30 text-white font-medium rounded-md hover:bg-white/10 transition-colors no-underline"
             >
-              <Compass className="w-4 h-4" />
-              {t2(content.hero.ctaOutbound, locale)}
-            </a>
+              {t2(enquiry.hero.ctaOutbound, locale)}
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-white md:mt-4">
+            <span>{t2(enquiry.hero.meta, locale)}</span>
+            <Link
+              href={{ pathname: "/medical-navigator/privacy", query: { from: "hero" } }}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-white underline underline-offset-4 hover:decoration-2"
+            >
+              <ShieldCheck className="w-5 h-5 shrink-0" aria-hidden="true" />
+              {t2(enquiry.hero.privacyLabel, locale)}
+            </Link>
           </div>
         </FadeIn>
       </HeroSection>
@@ -367,87 +370,9 @@ export default function MedicalNavigatorPage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════
-          § 7  CONTACT / REACH
+          § 7  CONTACT / ENQUIRY (Microsoft Forms CTA)
           ═══════════════════════════════════════════════════ */}
-      <section id="contact" className="section-padding scroll-mt-20" style={{ backgroundColor: "#F5F3EF" }}>
-        <div className="container">
-          <FadeIn className="text-center mb-12">
-            <h2 className="font-display text-2xl md:text-3xl font-bold text-[#0A1628] mb-4">
-              {t2(content.contact.title, locale)}
-            </h2>
-            <p className="text-[#3C3A47] max-w-lg mx-auto">
-              {t2(content.contact.subtitle, locale)}
-            </p>
-          </FadeIn>
-
-          <div className="max-w-3xl mx-auto">
-            {/* Contact channels */}
-            <FadeIn>
-              <div className="grid sm:grid-cols-3 gap-6 mb-10">
-                <a
-                  href={`tel:${content.contact.phone.replace(/\s|\(|\)/g, "")}`}
-                  className="flex items-center gap-3 bg-white rounded-xl p-5 shadow-sm border border-[#E3E5EC] hover:shadow-md transition-shadow no-underline"
-                >
-                  <div className="w-10 h-10 rounded-lg bg-[#00438A]/10 flex items-center justify-center shrink-0">
-                    <Phone className="w-5 h-5 text-[#00438A]" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-[#8A889A]">UK</p>
-                    <p className="text-sm font-medium text-[#0A1628]">{content.contact.phone}</p>
-                  </div>
-                </a>
-
-                <a
-                  href={`mailto:${content.contact.email}`}
-                  className="flex items-center gap-3 bg-white rounded-xl p-5 shadow-sm border border-[#E3E5EC] hover:shadow-md transition-shadow no-underline"
-                >
-                  <div className="w-10 h-10 rounded-lg bg-[#C4922A]/10 flex items-center justify-center shrink-0">
-                    <Mail className="w-5 h-5 text-[#C4922A]" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-[#8A889A]">Email</p>
-                    <p className="text-sm font-medium text-[#0A1628] break-all">{content.contact.email}</p>
-                  </div>
-                </a>
-
-                {/* WhatsApp — placeholder */}
-                <div className="flex items-center gap-3 bg-white rounded-xl p-5 shadow-sm border border-[#E3E5EC] opacity-60">
-                  <div className="w-10 h-10 rounded-lg bg-green-50 flex items-center justify-center shrink-0">
-                    <MessageCircle className="w-5 h-5 text-green-600" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-[#8A889A]">WhatsApp</p>
-                    <p className="text-sm text-[#8A889A] italic">
-                      {tCommon("openingSoonBadge")}
-                    </p>
-                    {/* TODO: Add WhatsApp number when provided by owner */}
-                  </div>
-                </div>
-              </div>
-            </FadeIn>
-
-            {/* Dual CTA */}
-            <FadeIn>
-              <div className="grid sm:grid-cols-2 gap-4">
-                <Link
-                  href="/contact"
-                  className="flex items-center justify-center gap-2 px-6 py-4 bg-[#00438A] text-white font-medium rounded-xl hover:bg-[#003066] transition-colors no-underline shadow-md"
-                >
-                  {t2(content.contact.ctaC, locale)}
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  href="/contact"
-                  className="flex items-center justify-center gap-2 px-6 py-4 bg-[#C4922A] text-white font-medium rounded-xl hover:bg-[#A87822] transition-colors no-underline shadow-md"
-                >
-                  {t2(content.contact.ctaB, locale)}
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </FadeIn>
-          </div>
-        </div>
-      </section>
+      <EnquiryCta />
 
 
     </>
